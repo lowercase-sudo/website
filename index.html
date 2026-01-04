@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DRKVSRIT Exam Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Website Description -->
+<meta name="description" content="Official Examination Results Portal of Dr. K. V. Subba Reddy Institute of Technology. Students can check semester examination results using their roll number.">
+<meta name="keywords" content="DRKVSRIT Results, JNTUA Results, Engineering Results, Dr K V Subba Reddy Institute of Technology">
+<meta name="author" content="Dr. K. V. Subba Reddy Institute of Technology">
+
+<!-- Open Graph / WhatsApp Preview -->
+<meta property="og:title" content="DRKVSRIT Examination Results">
+<meta property="og:description" content="Official Examination Results Portal of Dr. K. V. Subba Reddy Institute of Technology.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drkvsrit.unaux.com">
+<meta property="og:image" content="https://drkvsrit.unaux.com/preview.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DRKVSRIT Examination Results">
+<meta name="twitter:description" content="Official Examination Results Portal of Dr. K. V. Subba Reddy Institute of Technology.">
+<meta name="twitter:image" content="https://drkvsrit.unaux.com/preview.png">
+
+<!-- Web Icon -->
+<link rel="icon" href="cropped-1-192x192.png" type="image/png">
+
+<style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+    body {
+        margin: 0;
+        background: #eef2f5;
+        color: #333;
+    }
+
+    .header {
+        background: #0b3c5d;
+        color: white;
+        padding: 18px 10px;
+        text-align: center;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .header p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    .main-content {
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        border-radius: 10px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .main-content h2 {
+        color: #0b3c5d;
+        text-align: center;
+        margin-bottom: 14px;
+    }
+
+    label {
+        font-size: 15px;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        margin-bottom: 18px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #0b3c5d;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .message {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 14px;
+        display: none;
+    }
+
+    .progress-box {
+        margin-top: 15px;
+        display: none;
+    }
+
+    .progress-text {
+        font-size: 13px;
+        margin-bottom: 6px;
+        text-align: center;
+    }
+
+    .progress {
+        width: 100%;
+        height: 10px;
+        background: #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #0b3c5d;
+        transition: width 0.4s;
+    }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        padding: 12px 0;
+        color: #555;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Dr. K. V. Subba Reddy Institute of Technology</h1>
+    <p>Affiliated to JNTUA • Approved by AICTE & UGC</p>
+</div>
+
+<div class="main-content">
+    <h2>Examination Results</h2>
+
+    <label for="roll">Enter Your Roll Number</label>
+    <input type="text" id="roll" placeholder="e.g., 24FHA05999">
+
+    <button onclick="playResult()">Check Result</button>
+
+    <div class="message" id="msg"></div>
+
+    <div class="progress-box" id="progressBox">
+        <div class="progress-text" id="progressText">
+            Fetching result from university server...
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 DRKVSRIT • All Rights Reserved
+</div>
+
+<audio id="audio" src="audio.mp3"></audio>
+
+<script>
+    const audio = document.getElementById("audio");
+    const msg = document.getElementById("msg");
+    const rollInput = document.getElementById("roll");
+    const progressBox = document.getElementById("progressBox");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    audio.loop = true;
+
+    // ---- AUTOPLAY ON REVISIT (SHOW MESSAGE ONLY ONCE) ----
+    window.addEventListener("load", () => {
+        if (localStorage.getItem("autoPlayAudio") === "yes") {
+            audio.play().catch(() => {});
+
+            // show message ONLY once
+            if (localStorage.getItem("autoPlayShown") !== "yes") {
+                msg.style.display = "block";
+                msg.textContent = "🔊 Keep volume bro — auto playing...";
+                localStorage.setItem("autoPlayShown", "yes");
+            }
+        }
+    });
+
+    function playResult() {
+        if (rollInput.value.trim() === "") {
+            msg.style.display = "block";
+            msg.textContent = "❗ Please enter your Roll Number";
+            return;
+        }
+
+        // enable autoplay
+        localStorage.setItem("autoPlayAudio", "yes");
+
+        // reset autoplay message for next real revisit
+        localStorage.removeItem("autoPlayShown");
+
+        audio.play().catch(() => {});
+        msg.style.display = "block";
+        msg.textContent = "🔊 Keep volume bro — fetching result...";
+
+        // SHOW LOADING FOREVER
+        progressBox.style.display = "block";
+        let progress = 0;
+
+        setInterval(() => {
+            if (progress < 99) {
+                progress += Math.random() * 5;
+                progressBar.style.width = progress + "%";
+            } else {
+                progressBar.style.width = "99%";
+                progressText.textContent = "Server busy... please wait";
+            }
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
